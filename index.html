@@ -22,6 +22,14 @@ body{font-family:Sora,sans-serif;background:#fff;color:#111}h1,h2,h3{font-weight
 .mil{display:grid;grid-template-columns:1fr 1fr}.mil>div{padding:80px clamp(32px,6vw,90px);background:#565237;color:#fff}.mil>div+div{background:#fff;display:flex;gap:26px;justify-content:center;align-items:end;padding-bottom:0;padding-top:56px;border-bottom:1px solid #ddd}.mil img{height:340px;width:auto;transition:transform .3s}.mil img:hover{transform:translateY(-10px)}.mil dl{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:12px 28px}.mil dt{font-weight:600}
 .ende{background:#ffcf00;padding:90px 0 70px}.ende .w{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px;align-items:end}.ende a{font-weight:600}.ende p{line-height:1.8}.fuss{background:#ffcf00}
 @media(max-width:900px){.reihe{grid-template-columns:1fr 1fr;gap:12px}.reihe img{height:210px}.reihe article{padding:20px 12px}.reihe p{font-size:14px;min-height:5em}.reihe h2{font-size:20px}.buehne{background:#ffcf00;padding-bottom:40px}.fach{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fach button{height:122px;font-size:13px;gap:8px}.fach svg{height:58px}.vgl,.puls .w,.mil,.ende .w{grid-template-columns:1fr;gap:34px}.mil{gap:0}.mil img{height:240px}.vgl{padding:60px 0}.puls,.ende{padding:60px 0}.top .w{height:70px}.top img{width:104px}.vgl th{font-size:12px}}
+@keyframes strom{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@media(hover:hover){.kn:active,.tel:active,button:active{transform:scale(.97)}
+.fach button.kann{background:#fff;box-shadow:inset 0 -6px 0 #111}
+.reihe article:hover{box-shadow:0 1px 0 #ddd,0 30px 60px rgba(80,60,0,.26)}.reihe article:hover img{transform:translateY(-10px) rotate(-3deg)}.reihe article.passt{transform:translateY(-14px)}
+.vgl td{transition:background-color .15s}.vgl td.sp{background:#fff1b0}.vgl td i{transition:transform .2s cubic-bezier(.2,.8,.2,1)}.vgl td:hover i{transform:scale(1.5)}
+.puls:hover path[pathLength]{animation:strom 1.8s cubic-bezier(.4,0,.2,1)}
+.mil dd{transition:color .15s}.mil dd:hover{color:#ffcf00}.ende a{transition:background-color .15s}.ende a:hover{background:#111;color:#ffcf00}
+}
 </style></head>
 <body><a class="skip" href="#inhalt">Skip to content</a>
 <header class="top"><div class="w"><a href="#"><img src="assets/logo.webp" width="378" height="264" alt="ZTS" ></a><nav><a href="#testers">Testers</a><a href="#compare">Compare</a><a href="#military">Military</a><a class="tel nb" href="tel:+18887962777">888-796-2777</a></nav></div></header>
@@ -47,6 +55,10 @@ const T=[['AA, AAA, C, D',zyl(28,92),'mini mini9 mbt1'],['9 V alkaline',z(64,104
 const NAM={mini:'MINI-MBT',mini9:'MINI-9RL',mbt1:'MBT-1',la2:'MBT-LA2'},f=$('.fach');
 T.forEach(([n,s,t])=>{const b=document.createElement('button');b.setAttribute('aria-pressed','false');b.innerHTML=s+'<span>'+n+'</span>';f.append(b);b.onclick=()=>{const an=b.getAttribute('aria-pressed')==='true',ids=an?[]:t.split(' ');drueck([...f.children],an?null:b);$$('.reihe article').forEach(a=>{a.classList.toggle('ja',ids.includes(a.dataset.id));a.classList.toggle('nein',!an&&!ids.includes(a.dataset.id))});$('.sagt').textContent=an?'Pick a battery to see which tester fits.':(ids.length>1?'These fit: ':'This one fits: ')+ids.map(i=>NAM[i]).join(', ')};
 const r=$('.vgl tbody').insertRow();r.innerHTML='<td>'+n+'</td>'+Object.keys(NAM).map(i=>'<td>'+(t.split(' ').includes(i)?'<i role="img" aria-label="Yes"></i>':'')+'</td>').join('')});
+const kn=[...f.children],ar=$$('.reihe article');kn.forEach((b,i)=>{const p=ar.filter(a=>T[i][2].split(' ').includes(a.dataset.id));b.onmouseenter=()=>p.forEach(a=>a.classList.add('passt'));b.onmouseleave=()=>p.forEach(a=>a.classList.remove('passt'))});
+ar.forEach(a=>{const k=kn.filter((b,i)=>T[i][2].split(' ').includes(a.dataset.id));a.onmouseenter=()=>k.forEach(b=>b.classList.add('kann'));a.onmouseleave=()=>k.forEach(b=>b.classList.remove('kann'))});
+const tz=$('.vgl table'),sp=n=>$$('.vgl tr').forEach(z=>[...z.cells].forEach((c,i)=>c.classList.toggle('sp',n>0&&i===n)));tz.onmouseover=e=>{const c=e.target.closest('td,th');sp(c?c.cellIndex:0)};tz.onmouseleave=()=>sp(0);
+$$('.puls path[fill=none]').forEach(p=>p.setAttribute('pathLength',1));
 
 </script>
 </body></html>
